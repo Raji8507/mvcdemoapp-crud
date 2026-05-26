@@ -1,0 +1,70 @@
+﻿@model IEnumerable<mvcdemoapp.Models.Product>
+
+@{
+    ViewData["Title"] = "Product Catalog";
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create">Add New</a>
+</p>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Product Description</th>
+            <th>Category</th>
+            <th>Product Price</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var product in Model)
+        {
+            <tr>
+
+                <td>@product.ProductName</td>
+
+                <td>@product.ProductDescription</td>
+
+                <td>@product.ProductCategory</td>
+
+                <td>@product.ProductPrice</td>
+
+                <td>@product.IsAvailable</td>
+
+                <td>
+
+                    <a asp-action="Details"
+                       asp-route-id="@product.ProductId">
+                        Details
+                    </a>
+
+                    |
+
+                    <a asp-action="Edit"
+                       asp-route-id="@product.ProductId">
+                        Edit
+                    </a>
+
+                    |
+
+                    <a asp-action="Delete"
+                       asp-route-id="@product.ProductId">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

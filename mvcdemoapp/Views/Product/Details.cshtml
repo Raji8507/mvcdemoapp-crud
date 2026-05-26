@@ -1,0 +1,22 @@
+﻿@model Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div>
+    <h2>@Model.ProductName</h2>
+    <h5>@Model.ProductCategory</h5>
+    <p>@Model.ProductDescription</p>
+    <h4>@Model.ProductPrice</h4>
+    <p>
+        @if (Model.IsAvailable)
+        {
+            <span>in stock</span>
+        }
+        else
+        {
+            <span>out of stock</span>
+        }
+    </p>
+    <a asp-action="Index">Back to Catalog</a>
+</div>
